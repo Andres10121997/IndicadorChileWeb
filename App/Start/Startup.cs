@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
+using System;
 
 namespace IndicadorChileWeb.App.Start
 {
@@ -33,6 +34,25 @@ namespace IndicadorChileWeb.App.Start
         {
             // Add services to the container.
             Builder.Services.AddControllersWithViews();
+
+            if (Builder.Environment.IsDevelopment())
+            {
+                #region Variables
+                string apiBaseUrl;
+                #endregion
+
+                apiBaseUrl = Builder.Configuration["ApiSettings:apiUrl"]
+                             ??
+                             throw new InvalidOperationException("Falta ApiSettings:apiUrl");
+
+                Builder.Services.AddHttpClient(
+                    name: "BackendApi",
+                    configureClient: client =>
+                    {
+                        client.BaseAddress = new Uri(uriString: apiBaseUrl);
+                    }
+                );
+            }
         }
 
         private static void Configure(WebApplication App)
