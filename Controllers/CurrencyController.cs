@@ -19,6 +19,8 @@ namespace IndicadorChileWeb.Controllers
     ]
     public class CurrencyController : BaseController
     {
+        private readonly ChileIndicatorContext _context;
+        
         #region Interfaces
         private readonly ILogger<CurrencyController> logger;
         #endregion
@@ -26,10 +28,11 @@ namespace IndicadorChileWeb.Controllers
 
 
         #region Constructor Method
-        public CurrencyController(ILogger<CurrencyController> Logger)
+        public CurrencyController(ILogger<CurrencyController> Logger, ChileIndicatorContext context)
             : base(ControllerName: "Indicador")
         {
             this.logger = Logger;
+            _context = context;
         }
         #endregion
 
@@ -54,13 +57,11 @@ namespace IndicadorChileWeb.Controllers
         public async Task<ActionResult> Search([FromQuery] SearchFilterModel SearchFilter)
         {
             #region Objects
-            ContextBase contextBase;
             Result<CurrencyHeaderDTO<float>, Exception> currency;
             #endregion
 
             #region Init
-            contextBase = new ContextBase();
-            currency = await contextBase.GetCurrencyList(SearchFilter);
+            currency = await _context.GetCurrencyList(SearchFilter);
             #endregion
 
             await this.ViewDataSearchAsync();

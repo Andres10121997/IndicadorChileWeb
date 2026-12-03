@@ -1,4 +1,6 @@
-﻿using Microsoft.AspNetCore.Builder;
+﻿using IndicadorChileWeb.Context;
+using Microsoft.AspNetCore.Builder;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using System;
@@ -41,15 +43,20 @@ namespace IndicadorChileWeb.App.Start
                 string apiBaseUrl;
                 #endregion
 
-                apiBaseUrl = Builder.Configuration["ApiSettings:apiUrl"]
+                apiBaseUrl = Builder.Configuration["ApiSettings:ApiUrl"]
                              ??
-                             throw new InvalidOperationException("Falta ApiSettings:apiUrl");
+                             throw new InvalidOperationException(message: "Falta Container (Dockerfile):apiUrl");
 
-                Builder.Services.AddHttpClient(
+                Builder.Services.AddHttpClient<ChileIndicatorContext>(
                     name: "BackendApi",
                     configureClient: client =>
                     {
                         client.BaseAddress = new Uri(uriString: apiBaseUrl);
+                        client.DefaultRequestHeaders.Add(
+                            name: "Accept",
+                            value: "application/json"
+                        );
+                        client.Timeout = TimeSpan.FromSeconds(seconds: 30);
                     }
                 );
             }
