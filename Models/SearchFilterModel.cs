@@ -14,7 +14,7 @@ namespace IndicadorChileWeb.Models
             Display(
                 AutoGenerateField = false,
                 AutoGenerateFilter = false,
-                Description = "0 = Dólar; 1 = UF",
+                Description = "El tipo de divisa que se desea buscar.",
                 GroupName = nameof(SearchFilterModel),
                 Name = "Tipo de divisa",
                 Order = 1,
@@ -35,6 +35,9 @@ namespace IndicadorChileWeb.Models
         public required Enums.currencyTypeEnum CurrencyType { get; init; }
 
         [
+            DataType(
+                dataType: DataType.Currency
+            ),
             Display(
                 AutoGenerateField = false,
                 AutoGenerateFilter = false,
