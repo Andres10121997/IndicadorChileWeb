@@ -1,4 +1,5 @@
 ﻿using System;
+using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 
 namespace IndicadorChileWeb.Models
@@ -7,6 +8,9 @@ namespace IndicadorChileWeb.Models
     {
         #region Field
         [
+            Description(
+                description: "El tipo de divisa que se desea buscar."
+            ),
             Display(
                 AutoGenerateField = false,
                 AutoGenerateFilter = false,
@@ -24,7 +28,8 @@ namespace IndicadorChileWeb.Models
                 enumType: typeof(Enums.currencyTypeEnum)
             ),
             Required(
-                AllowEmptyStrings = false
+                AllowEmptyStrings = false,
+                ErrorMessage = $"La variable {nameof(CurrencyType)} es obligatorio."
             )
         ]
         public required Enums.currencyTypeEnum CurrencyType { get; init; }
@@ -44,7 +49,8 @@ namespace IndicadorChileWeb.Models
                 allowEdit: true
             ),
             Required(
-                AllowEmptyStrings = false
+                AllowEmptyStrings = false,
+                ErrorMessage = $"La variable {nameof(Year)} es obligatorio."
             ),
             Range(
                 minimum: 2013,
