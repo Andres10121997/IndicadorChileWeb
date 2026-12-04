@@ -19,8 +19,6 @@ Ejemplo de lo que debería tener el documento `launchSettings.json`
       },
       "publishAllPorts": true,
       "useSSL": true
-      
-      "apiUrl": "{Scheme}://{ServiceHost}:32771"
     }
   }
 }
